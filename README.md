@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Daybook — Daily Task Manager + AI Agent
 
 A local daily planner with a task list and an AI agent. It uses Python's standard library, SQLite, and a plain HTML/CSS/JavaScript interface. No `pip install` is required.
@@ -70,3 +71,7 @@ python -m unittest discover -s tests -v
 - **Browser says it cannot reach Daybook:** Keep `python app.py` running and refresh the page.
 
 The app runs locally. Do not expose its server to the public internet without adding authentication and appropriate security controls.
+=======
+# Task__Assistant
+Daily task priority based scheduler
+>>>>>>> a00076cf5406156a99fe391734d28dcf8cecbc82
