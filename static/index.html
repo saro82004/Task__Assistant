@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Task watcher with Agent</title>
+    <meta name="description" content="A personal task list with an AI agent that adds, plans and breaks down your tasks." />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <h1>Daybook</h1>
+        <p id="today" class="masthead-date"></p>
+      </div>
+      <p id="summary" class="masthead-summary"></p>
+    </header>
+
+    <main class="layout">
+      <section class="panel tasks" aria-labelledby="tasks-heading">
+        <div class="panel-head">
+          <h2 id="tasks-heading">Tasks</h2>
+          <div class="filters" role="group" aria-label="Show tasks">
+            <button type="button" data-filter="open" class="is-active">Open</button>
+            <button type="button" data-filter="done">Done</button>
+            <button type="button" data-filter="all">All</button>
+          </div>
+        </div>
+
+        <form id="add-form" class="add-form">
+          <input id="add-title" type="text" placeholder="Add a task…" aria-label="Task title" maxlength="200" required />
+          <input id="add-due" type="date" aria-label="Due date" />
+          <input id="add-time" type="time" aria-label="Task time" />
+          <select id="add-priority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+        <p id="task-error" class="error" role="alert" hidden></p>
+
+        <ul id="task-list" class="task-list"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+
+      <section class="panel agent" aria-labelledby="agent-heading">
+        <div class="panel-head">
+          <h2 id="agent-heading">Buddy</h2>
+          <span id="model" class="model"></span>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="quick">
+          <button type="button" data-say="Plan my day">Plan my day</button>
+          <button type="button" data-say="What is overdue?">What is overdue?</button>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <textarea id="chat-input" rows="2" placeholder="e.g. Add pay rent for Friday, high priority" aria-label="Message to the agent"></textarea>
+          <button type="submit" class="btn btn-primary" id="chat-send">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
